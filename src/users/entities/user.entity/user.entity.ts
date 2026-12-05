@@ -1,4 +1,5 @@
-import {Entity, Column, PrimaryGeneratedColumn, CreateDateColumn} from "typeorm";
+import {Entity, Column, PrimaryGeneratedColumn, CreateDateColumn, OneToMany} from "typeorm";
+import { AuthSession } from "../../../auth/entities/auth-session.entity";
 
 
 export enum UserRole{
@@ -32,4 +33,8 @@ passwordHash: string;
 
 @Column({ type: 'enum', enum: UserRole, default: UserRole.CUSTOMER })
 role: UserRole; 
+
+@OneToMany(() => AuthSession, (authSession) => authSession.user)
+authSessions: AuthSession[];
+
 }

@@ -8,5 +8,4 @@ export class Cart {
 @IsString()
 id: string;
 
-@ManyToMany()
 }
