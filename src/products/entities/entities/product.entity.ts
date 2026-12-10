@@ -1,5 +1,6 @@
-import { Entity, Column, PrimaryGeneratedColumn, CreateDateColumn, UpdateDateColumn, Check, ManyToOne, JoinColumn } from "typeorm";
+import { Entity, Column, PrimaryGeneratedColumn, CreateDateColumn, UpdateDateColumn, Check, ManyToOne, JoinColumn, OneToMany } from "typeorm";
 import { Category } from "../../../categories/entities/category.entity/category.entity";
+import { CartItem } from "../../../carts/entities/cartItem.entity";
 
 @Entity('products')
 @Check('CHK_product_price_nonnegative', '"price" >= 0')
@@ -38,4 +39,6 @@ quantity: number;
 
 category: Category;
 
+@OneToMany(() => CartItem, (cartItem) => cartItem.product)
+cartItems: CartItem[];
 }

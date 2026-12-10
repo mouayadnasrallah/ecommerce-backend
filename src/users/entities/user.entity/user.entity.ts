@@ -1,5 +1,6 @@
-import {Entity, Column, PrimaryGeneratedColumn, CreateDateColumn, OneToMany} from "typeorm";
+import {Entity, Column, PrimaryGeneratedColumn, CreateDateColumn, OneToMany, OneToOne} from "typeorm";
 import { AuthSession } from "../../../auth/entities/auth-session.entity";
+import { Cart } from "../../../carts/entities/cart.entity";
 
 
 export enum UserRole{
@@ -36,5 +37,8 @@ role: UserRole;
 
 @OneToMany(() => AuthSession, (authSession) => authSession.user)
 authSessions: AuthSession[];
+
+@OneToOne(() => Cart, (cart) => cart.user)
+cart: Cart;
 
 }
